@@ -1,5 +1,12 @@
 # Journal des versions — Arpent
 
+## 0.11.0 — 3 décembre 2026 — la préemption
+- **Préemption** (`SKILL.md`, `marchand.md`, `fiche-bien.md`) : contrôlée avant l'offre comme les
+  autres risques (zone de préemption, emplacement réservé, OAP, projet communal à confirmer en
+  mairie) ; et si la commune préempte, Arpent prépare le dossier chiffré à lui présenter : coût réel
+  de libération du sol contre valeur du terrain nu (DVF). L'argument se chiffre au cas par cas ; les
+  recours restent au notaire ou à l'avocat. Idée venue du retour d'un marchand de biens, décembre 2026.
+
 ## 0.10.0 — 26 novembre 2026 — le radar
 - **Nouveau module `/sourcing`** (`references/sourcing.md`) : radar hebdomadaire des biens qui vont
   probablement se vendre avant l'annonce, dans une zone, à partir de signaux publics (procédures

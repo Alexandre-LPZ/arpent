@@ -61,6 +61,8 @@ quels travaux, quel délai). Ce que les données publiques ne donnent pas est é
 ## 5. Projets autour
 - Ce que les données donnent : PLU en révision (GPU), ZAC et opérations d'aménagement (GPU,
   prescriptions), gares et lignes en projet (`territoire.md`).
+- Préemption : droit de préemption urbain sur la zone (PLU, GPU) ; emplacement réservé ou OAP sur
+  la parcelle ; à confirmer en mairie : projet communal sur ce secteur.
 - Où chercher le reste : concertations et conseils municipaux (site de la ville), permis délivrés
   (Sitadel, par commune, non géolocalisé ; registre des permis en mairie ; Géofoncier pour la
   localisation), programmes des aménageurs (EPFIF, EPA).

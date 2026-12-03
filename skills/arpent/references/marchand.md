@@ -52,6 +52,9 @@ le texte en vigueur et avec le notaire** avant chaque bilan.
 - PLU ou servitudes qui interdisent la division ou la surélévation (`fiche-bien.md`)
 - Risques : inondation, argiles, sols pollués (Géorisques)
 - DPE F ou G sur un bien destiné à la location (calendrier d'interdiction, `reglementation.md`)
+- Préemption par la commune : zone de préemption, projet communal ou OAP sur le secteur
+  (`fiche-bien.md`, et confirmation en mairie avant l'offre) ; si elle préempte, le dossier chiffré
+  de `SKILL.md`, section « Préemption »
 - Recours des tiers sur un permis (délai de recours à purger avant de compter dessus)
 - Durée de portage qui dérape : chaque mois de plus mange la marge
 - Marché local qui se retourne : volumes DVF en baisse sur 12 mois

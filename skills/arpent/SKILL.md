@@ -1,6 +1,6 @@
 ---
 name: arpent
-description: Immobilier français avec les données publiques de data.gouv.fr. Utiliser pour un bilan d'opération de marchand de biens (TVA sur marge), le bilan d'un actif à revendre hors immobilier (parts de société, fonds de commerce, véhicule de collection, œuvre, bateau), une estimation de prix et un dossier de comparables (DVF), la fiche d'un bien ou d'une parcelle (cadastre, urbanisme, DPE, risques), l'attractivité d'une commune, la lecture du marché d'un territoire, la construction neuve « prête à finir », le cadrage d'un dossier de succession avec biens ou parts de SCI, la position d'un vendeur (urgence, solvabilité, leviers de négociation) établie par les registres publics des sociétés, ou le radar des biens qui vont probablement se vendre avant l'annonce (sourcing off-market par signaux publics). Porte les garde-fous réglementaires français.
+description: Immobilier français avec les données publiques de data.gouv.fr. Utiliser pour un bilan d'opération de marchand de biens (TVA sur marge), le bilan d'un actif à revendre hors immobilier (parts de société, fonds de commerce, véhicule de collection, œuvre, bateau), une estimation de prix et un dossier de comparables (DVF), la fiche d'un bien ou d'une parcelle (cadastre, urbanisme, DPE, risques, préemption), l'attractivité d'une commune, la lecture du marché d'un territoire, la construction neuve « prête à finir », le cadrage d'un dossier de succession avec biens ou parts de SCI, la position d'un vendeur (urgence, solvabilité, leviers de négociation) établie par les registres publics des sociétés, ou le radar des biens qui vont probablement se vendre avant l'annonce (sourcing off-market par signaux publics), ou le dossier chiffré à présenter à une commune qui préempte. Porte les garde-fous réglementaires français.
 ---
 
 # Arpent — l'immobilier français avec les données publiques
@@ -36,6 +36,25 @@ cher quand on les oublie).
    partir d'une vente.
 5. **Hors de France, le connecteur ne couvre rien.** Pour un bien dans un autre pays, Arpent le dit
    et liste ce qu'il faudrait trouver localement (cadastre, prix, urbanisme, fiscalité).
+
+## Préemption : avant l'offre, et si la commune préempte
+
+- **Avant l'offre**, la préemption est un risque à contrôler comme les autres. Ce que les
+  données donnent : zone de préemption urbaine (PLU, GPU), emplacement réservé, OAP ou ZAC sur
+  le secteur, PLU en révision. Ce qui s'apprend seulement en mairie : un projet communal sur ce
+  secteur, une délibération récente, une étude en cours. La fiche du bien le dit en clair :
+  « demander en mairie si un projet existe sur ce secteur, avant de signer ».
+- **Si la commune préempte**, ce n'est pas toujours une fin. Arpent prépare le dossier chiffré
+  à lui présenter, avec sa propre méthode : ce que son projet lui coûterait vraiment pour
+  libérer le sol (démolition, désamiantage, dalle, dépollution, aux prix du marché), contre ce
+  que vaut le terrain nu dans ce secteur (DVF). Quand le coût de libération dépasse largement la
+  valeur du terrain nu, l'opération n'a pas de sens économique pour la commune, et le dossier le
+  montre. L'argument dépend de ce rapport, chiffré au cas par cas : là où le foncier nu vaut
+  cher, il ne tient pas, et Arpent le dit.
+- La demande de rendez-vous en mairie pour comprendre le projet communal est une action du
+  professionnel ; Arpent lui donne le dossier, pas le discours. Les voies de recours contre une
+  préemption (motivation par un projet réel, délai court) sont à vérifier avec le notaire ou un
+  avocat : Arpent les signale, il ne les plaide pas.
 
 ## Les modules — lire la fiche avant d'agir
 
