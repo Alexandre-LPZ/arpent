@@ -1,5 +1,15 @@
 # Journal des versions — Arpent
 
+## 0.11.1 — 17 décembre 2026 — comparables : ventes mixtes et doublons
+- **Estimation** (`estimation.md`) : la règle « exactement un logement » laissait passer un acte
+  logement + commerce, dont le prix global aurait été divisé par la seule surface du logement.
+  Règle réécrite : dédupliquer les lignes d'un même bien avant de compter, un seul bien principal
+  du type cherché (dépendances incluses dans le prix, pas dans la surface), tout second bien
+  principal écarte l'acte, jamais de ventilation au prorata, ventes mixtes affichées à part,
+  motifs d'exclusion distincts, cinq cas de référence sur données fictives.
+- **Sources** (`sources.md`) : ordre des traitements fixé, grouper → dédupliquer → qualifier →
+  filtrer. Relecture extérieure (assistant tiers d'Alexandre), vérifiée sur le dépôt.
+
 ## 0.11.0 — 3 décembre 2026 — la préemption
 - **Préemption** (`SKILL.md`, `marchand.md`, `fiche-bien.md`) : contrôlée avant l'offre comme les
   autres risques (zone de préemption, emplacement réservé, OAP, projet communal à confirmer en

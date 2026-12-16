@@ -29,6 +29,11 @@ l'année en cours), au format csv.gz, plus un fichier unique sur 5 ans (≈ 580 
    Testé : 2026 S1, 49 Mo, 377 lignes extraites, identique au comptage de l'API tabulaire.
    L'API tabulaire en REST direct a renvoyé des 504 répétés sur la pagination : ne pas en dépendre.
 4. Sans shell : rapporter le comptage et l'aperçu, et dire que le calcul complet n'a pas été fait.
+5. Ordre des traitements, quel que soit le mode : **grouper** par `id_mutation` (toutes les lignes
+   de l'acte, y compris les locaux commerciaux, avant tout filtre par type) → **dédupliquer** les
+   biens → **qualifier** la composition de l'acte → **filtrer** selon `estimation.md`. Un filtre
+   « logement » appliqué avant le groupement fait disparaître le commerce d'un acte mixte et
+   fausse le prix au m².
 
 À ne plus utiliser : les fichiers par commune `files.data.gouv.fr/geo-dvf/latest/csv/<année>/communes/…`
 (archive « livraison avril », sans 2026, annoncée **supprimée fin novembre 2026**). La ressource CSV
