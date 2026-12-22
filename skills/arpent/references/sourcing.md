@@ -48,6 +48,7 @@ priorité.
 ```
 RADAR · [commune] · [adresse ou parcelle] · [type]
 Signal(s) : [signal — source — date — étiquette]
+Fiabilité : [élevé | moyen | faible] — [ce qui manque, s'il manque quelque chose]
 Priorité : A / B / C
   A = vente contrainte probable sous six mois (procédure, succession vacante, adjudication)
   B = signal sérieux mais sans échéance (permis dormant, copropriété fragile, annonce qui dure)
@@ -73,6 +74,20 @@ Règles de la fiche :
   quand elles sortent).
 - Chaque radar remplace le précédent ; les fiches closes (bien vendu, signal éteint, hors seuil)
   sortent de la liste avec un mot de raison.
+
+## La fiabilité d'un candidat (règle ajoutée le 22/12/2026)
+Chaque fiche radar porte un **niveau de fiabilité** : élevé, moyen ou faible. Il ne note pas l'intérêt
+du bien, il dit ce qu'on sait vraiment de lui.
+- **Élevé** : bâti connu (RNB ou emprises PCI, `sources.md`), règle d'urbanisme lue sur le GPU pour
+  cette parcelle, ventes DVF exploitables à moins de 500 m dans les deux ans.
+- **Moyen** : l'un des trois manque, ou la règle vient d'un règlement non publié sur le GPU.
+- **Faible** : le bâti n'est pas vérifiable, ou la commune n'a pas de document sur le GPU. Un potentiel
+  calculé sur un bâti inconnu s'écrit « non vérifiable », pas un chiffre.
+- Les **agrégats communaux** (dynamique de permis Sitadel, vacance LOVAC, consommation d'espaces)
+  qualifient un territoire ; ils sont identiques pour toutes les parcelles d'une commune et ne
+  départagent donc jamais deux candidats.
+- Méthode **conservatrice** : un candidat manqué coûte un appel de moins ; un faux candidat coûte un
+  déplacement, parfois une offre, et la confiance dans le radar. Dans le doute, on sous-estime.
 
 ## Ce qui tue un signal
 - Le bien est déjà en annonce au prix du marché : pas de décote, pas d'opération.

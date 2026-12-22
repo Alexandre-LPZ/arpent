@@ -1,4 +1,4 @@
-# Sources — où trouver chaque donnée (vérifiées le 17/11/2026 sur data.gouv.fr)
+# Sources — où trouver chaque donnée (vérifiées le 17/11/2026 sur data.gouv.fr ; ajouts testés le 22/12/2026)
 
 Partir de ces identifiants avec `get_dataset_info` / `list_dataset_resources`. Toujours relire la date
 de dernière mise à jour avant de citer un chiffre.
@@ -76,6 +76,9 @@ directrice, non audité).
 | **Fibre à l'adresse / dans la commune** | ARCEP « Ma connexion internet » | `5e836644ca07c8558d91a6fc` |
 | **Antennes relais (supports, hauteur, type)** | ANFR, installations radioélectriques > 5 W | `551d4ff3c751df55da0cd89f` |
 | **Bâti : année, matériaux, hauteur, DPE rattachés** | API BDNB Open (CSTB), sans clé, 10 000 appels/mois/IP | `61dc7157488f8cdb4283e3c3` |
+| **Bâtiments existants d'une parcelle** (identifiant stable, contour, adresses BAN, liens BDNB et BD TOPO) | Référentiel National des Bâtiments (RNB, beta.gouv), sans clé | `https://rnb-api.beta.gouv.fr/api/alpha/buildings/plot/<idu>/` (testé le 22/12/2026, voir ci-dessous) |
+| **Hauteur du bâti** (au-dessus du sol, grille de 50 cm : faîtage, niveaux, surélévation) | LiDAR HD IGN, modèle numérique de hauteur (MNH), WMS-Raster Géoplateforme, sans clé | `https://data.geopf.fr/wms-r`, couche `IGNF_LIDAR-HD_MNH_ELEVATION.ELEVATIONGRIDCOVERAGE.WGS84G` (testé le 22/12/2026, voir ci-dessous) |
+| **Emprises de construction du plan cadastral (PCI)** par commune : observation positive d'un bâti ; une absence ne prouve pas un terrain nu | Cadastre Etalab (DGFiP), fichier GeoJSON gz | `https://cadastre.data.gouv.fr/bundler/cadastre-etalab/communes/<insee>/geojson/batiments` (testé le 22/12/2026 : 5 084 bâtiments à 78158, type 01 = bâtiment en dur, 02 = construction légère) |
 
 ### Servitudes AC1 / AC4 (abords de monuments, sites patrimoniaux) — testé le 19/11/2026
 API Carto GPU, `GET https://apicarto.ign.fr/api/gpu/assiette-sup-s?geom=<GeoJSON Point>` → chaque
@@ -144,6 +147,27 @@ l'un, aucun pour l'autre. **Limites** : la couverture est inégale (beaucoup de 
 règle 4) ; un champ vide s'écrit « non renseigné (BDNB) », pas zéro. Sans réponse, repli sur les DPE
 ADEME (année et surface quand le DPE les porte).
 
+### Bâti existant par parcelle — RNB (testé le 22/12/2026, 78158)
+`GET https://rnb-api.beta.gouv.fr/api/alpha/buildings/plot/<idu>/` avec `<idu>` = identifiant cadastral
+sur 14 caractères (`78158000AB0001`, lu dans `properties.idu` de l'API Carto Cadastre). Le **slash final
+est obligatoire** (301 sans lui). Réponse : `results[]` avec `rnb_id` (identifiant stable), `status`
+(`constructed`, …), `point`, `shape` (MultiPolygon WGS84, donc **emprise au sol calculable**), `addresses`
+(BAN), `ext_ids` (identifiants BDNB et BD TOPO : passerelle vers l'API BDNB pour l'année et les
+matériaux). Testé : AB0001 (143 m²) → 1 bâtiment, 113 route de Mantes. Pas de clé. Liste par commune :
+`?insee_code=<insee>` (20 par page, `next`). Le paramètre `plot_id` n'existe pas sur la liste.
+Règle 4 : un bâtiment absent du RNB n'est pas un terrain nu ; croiser avec les emprises PCI.
+
+### Hauteur du bâti — LiDAR HD, MNH (testé le 22/12/2026, 78158)
+La couche n'est pas interrogeable par GetFeatureInfo (`LayerNotQueryable`) : on lit l'image brute en
+32 bits sur l'emprise du bâtiment.
+`GET https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=IGNF_LIDAR-HD_MNH_ELEVATION.ELEVATIONGRIDCOVERAGE.WGS84G&CRS=EPSG:4326&BBOX=<latmin>,<lonmin>,<latmax>,<lonmax>&WIDTH=<n>&HEIGHT=<n>&FORMAT=image/x-bil;bits=32&STYLES=`
+Dimensionner `WIDTH` et `HEIGHT` pour 50 cm par pixel. Lire les valeurs en `float32` little-endian :
+hauteur en mètres **au-dessus du sol** (pas une altitude). Retenir le maximum (faîtage) et le 90e
+centile (gros de la toiture) sur l'emprise `shape` du RNB. Testé sur le bâtiment de AB0001 : max 7,8 m,
+p90 6,9 m, soit un niveau et combles ou R+1 bas. Lecture : 3 m par niveau courant ; en dessous de 4 m
+au p90, un seul niveau. À écrire « niveaux estimés (LiDAR HD) », jamais comme un fait de permis.
+Date du levé : métadonnée de la dalle (non lue ici) ; un bâti plus récent que le levé n'y est pas.
+
 ## Territoire
 | Donnée | Source | Accès |
 |---|---|---|
@@ -152,8 +176,39 @@ ADEME (année et surface quand le DPE les porte).
 | Gares de voyageurs (accessibilité ferroviaire) | Gares de voyageurs (SNCF) | `65d81858179dc96581d981db` |
 | Gares d'Île-de-France | Liste des gares de voyageurs (Région IdF) | `5369991ba3a729239d20515e` |
 
-À localiser au besoin : la base nationale des permis de construire (Sitadel) — seules des versions
-régionales ont été trouvées au 17/11/2026.
+| **Permis de construire et DP, base nationale** (par commune, avec section et numéro cadastral, logements créés, surfaces) | Sitadel, SDES, API DiDo, sans clé | jeu `689c42fa521ccf80ce954f83` (testé le 22/12/2026, voir ci-dessous) |
+| **Procédures sur le PLU / PLUi / carte communale** (état du document, révisions prescrites, arrêtées, approuvées) | API ALN (DGALN, Docurba / SUDOCUH), sans clé | `https://api-aln.datahub.din.developpement-durable.gouv.fr/urbanisme/v1/plan/<insee>` (testé le 22/12/2026) |
+| **Marchés publics « plan local d'urbanisme »** (la commune cherche un bureau d'études : révision à venir) | BOAMP (DILA), OpenDataSoft, sans clé | `https://boamp-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/boamp/records` (testé le 22/12/2026) |
+
+### Permis de construire — Sitadel (testé le 22/12/2026, 78158)
+Quatre listes nationales (logements, locaux non résidentiels, démolir, aménager) sur l'API DiDo du
+SDES. Liste « autorisations créant des logements » :
+`GET https://data.statistiques.developpement-durable.gouv.fr/dido/api/v1/datafiles/8b35affb-55fc-4c1f-915b-7750f974446a/csv?COMM=eq:<insee>`
+CSV `;`. Testé : 93 autorisations à 78158 (77 PC, 16 DP) depuis 2012. Champs utiles : `TYPE_DAU`,
+`NUM_DAU`, `ETAT_DAU`, `DATE_REELLE_AUTORISATION`, `AN_DEPOT`, `ADR_NUM_TER`, `ADR_LIBVOIE_TER`,
+`SEC_CADASTRE1`/`NUM_CADASTRE1` (jusqu'à 7 parcelles), `NB_LGT_TOT_CREES`, `SURF_HAB_CREEE`,
+`NATURE_PROJET_DECLAREE`, `DENOM_DEM`/`SIREN_DEM` (demandeur personne morale). **Les accents sont
+doublement encodés** : décoder le texte en `latin-1` puis en `utf-8`. Sitadel ne publie que les
+autorisations, jamais les refus. À la parcelle, c'est un fait ; à la commune, c'est un contexte
+(dynamique de permis) qui ne départage jamais deux parcelles.
+
+### Procédures du PLU — API ALN (testé le 22/12/2026, 78158)
+`GET https://api-aln.datahub.din.developpement-durable.gouv.fr/urbanisme/v1/plan/<insee>` →
+`data.code_etat.plan_libelle_code_etat_complet` (« PLU approuvé - aucune procédure en cours »),
+`data.procedures[]` (type, statut, dates de prescription, d'arrêt, d'approbation, caractère
+exécutoire ; source SUDOCUH). Documentation : `/openapi.json`, aucune clé. Une révision prescrite
+change un bilan : le règlement lu sur le GPU peut ne plus être celui qui s'appliquera à la demande.
+
+### Avis BOAMP « plan local d'urbanisme » (testé le 22/12/2026, département 78)
+`GET https://boamp-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/boamp/records?where="plan local d'urbanisme" AND code_departement="<dép>"&order_by=dateparution desc&limit=20`
+(encoder l'URL). Champs : `dateparution`, `nomacheteur`, `objet`, `nature_libelle`, `urlavis`.
+Testé : 97 avis dans les Yvelines ; le dernier (10/12/2026) : une commune cherche une AMO pour
+réviser son PLU. C'est un signal de territoire, à relier à l'API ALN, jamais une règle d'urbanisme.
+
+Testée le 22/12/2026, **échec** : l'open data des décisions de la justice administrative
+(`opendata.justice-administrative.fr`, refus de permis contestés devant le tribunal administratif)
+est une application de recherche sans point d'entrée public identifié. Pas de procédure écrite ; piste :
+la recherche de décisions de justice du connecteur Pappers, non testée.
 
 ## Sourcing — signaux publics d'une vente probable (`sourcing.md`)
 | Donnée | Source | Accès |
@@ -163,7 +218,7 @@ régionales ont été trouvées au 17/11/2026.
 | Copropriétés immatriculées : lots, syndic, procédures, impayés | Registre national d'immatriculation des copropriétés (ANAH) | `62da71c068871f4c54258c7c` |
 | Mêmes données agrégées (Coproff) | ANAH | `68c8103f65789f729ee0c3c1` |
 | Logements vacants du parc privé par commune, par ancienneté (2020–2026) | LOVAC (ministère de la Transition écologique) | `61816c6e23197bb34835228e` — maille commune seulement ; la donnée à l'adresse est réservée aux collectivités |
-| Permis de construire, d'aménager, de démolir | Sitadel, bases régionales (voir ci-dessus) | pas de base nationale géolocalisée trouvée au 26/11/2026 |
+| Permis de construire, d'aménager, de démolir | Sitadel, base nationale du SDES (voir « Territoire ») | par commune, avec section et numéro cadastral (testé le 22/12/2026) |
 | Ventes judiciaires, adjudications | annonces légales, affichage au tribunal judiciaire, sites des ventes aux enchères des barreaux | pas d'API publique ; relevé manuel |
 
 ## Sociétés (SCI, marchands, agences)

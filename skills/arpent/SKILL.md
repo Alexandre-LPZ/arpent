@@ -74,7 +74,9 @@ cher quand on les oublie).
 | Tout savoir d'un bien ou d'une parcelle | `references/fiche-bien.md` | `/fiche-bien` |
 | Une commune vaut-elle une opération ? | `references/territoire.md` | `/ville` |
 | Où en est le marché, dans quel sens il va (sans prévision chiffrée) | `references/marche.md` | `/marche` |
-| Construction neuve « prête à finir » | `references/construction.md` | — |
+| Potentiel résiduel d'une parcelle (autorisé moins existant : GPU, RNB, LiDAR HD, Sitadel) | `references/terrain-habitation.md`, Q3 | (avec `/bilan`, `/fiche-bien`) |
+| Les sorties d'une même acquisition : revendre, diviser et vendre nu, construire et vendre achevé, agrandir ; TVA posée en premier, marge par mois d'immobilisation | `references/marchand.md` | `/bilan` |
+| Construction neuve « prête à finir » | `references/construction.md` | (avec `/bilan`, sortie 3) |
 | Dossier de succession, biens ou parts de SCI | `references/succession.md` | `/succession` |
 | Où trouver chaque donnée, ses limites | `references/sources.md` | — |
 | Textes de loi et règles fiscales | `references/reglementation.md` | — |

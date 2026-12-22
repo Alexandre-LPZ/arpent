@@ -26,8 +26,22 @@ la main.
 | `/contrepartie` | Position du vendeur côté acheteur (urgence, solvabilité, leviers) par les registres publics des sociétés et la publicité foncière : question V (A à D), stratégie d'offre, limites légales. Le prix maximal ne bouge jamais |
 | `/sourcing` | Radar hebdomadaire des biens qui vont probablement se vendre avant l'annonce, dans une zone : procédures collectives, successions vacantes, adjudications, permis dormants, copropriétés fragiles, annonces qui durent, vacance. Fiches A/B/C avec action proposée, puis `/fiche-bien` → `/contrepartie` → `/bilan`. Part du bien ou de la société, jamais d'une personne |
 
-Le skill couvre aussi la construction neuve « prête à finir » et un tableau des textes de référence
-(loi Hoguet, lésion, TVA sur marge, décennale, passoires thermiques…).
+Le skill couvre aussi la construction neuve « prête à finir », l'arbitrage entre les sorties d'une
+même acquisition (revendre, diviser, construire et vendre achevé, agrandir) à partir du potentiel
+résiduel de la parcelle, et un tableau des textes de référence (loi Hoguet, lésion, TVA sur marge,
+décennale, passoires thermiques…).
+
+## Ce qu'il fait et ne fait pas
+- France uniquement (les données de data.gouv.fr). Monaco et l'étranger : sources locales.
+- DVF : mise à jour semestrielle, Alsace-Moselle et Mayotte non couvertes.
+- Les règles juridiques évoluent : chaque référence est à vérifier dans sa version en vigueur.
+- Le potentiel constructible d'une parcelle est un **maximum théorique** lu dans le règlement publié
+  sur le Géoportail de l'Urbanisme ; il ne vaut ni certificat d'urbanisme ni autorisation, et une
+  règle non lisible s'écrit « non calculable », jamais une valeur de repli.
+- Les sources décrivent un territoire ou une parcelle telles qu'elles sont publiées : un bâtiment
+  absent d'un référentiel n'est pas un terrain nu, un refus de permis n'apparaît pas dans Sitadel.
+- Tout exemple chiffré du skill est fictif et annoncé comme tel.
+
 
 ## Règles qu'il applique
 - Les chiffres viennent des données publiques, avec leur source et leur date — jamais de la mémoire.
@@ -62,11 +76,6 @@ déposés à son nom.
 
 Si vous avez déjà ajouté le connecteur data.gouv.fr à la main, vous pouvez le retirer après
 l'installation d'Arpent, qui le fournit.
-
-## Limites
-- France uniquement (les données de data.gouv.fr). Monaco et l'étranger : sources locales.
-- DVF : mise à jour semestrielle, Alsace-Moselle et Mayotte non couvertes.
-- Les règles juridiques évoluent : chaque référence est à vérifier dans sa version en vigueur.
 
 ## Sources et référencement
 Arpent est référencé comme **réutilisation sur data.gouv.fr**, rattaché aux jeux de données DVF,
@@ -109,6 +118,18 @@ section explains what it does for readers who don't read French.
 The skill also covers "ready-to-finish" new builds and a table of reference texts (Hoguet law,
 lesion, VAT on margin, ten-year builder's liability, energy-sieve rules…).
 
+
+## What it does and does not do
+- France only (data.gouv.fr datasets). Monaco and abroad: local sources.
+- DVF: updated twice a year; Alsace-Moselle and Mayotte not covered.
+- Legal rules change: every reference is to be checked in its current version.
+- A plot's buildable potential is a **theoretical maximum** read from the regulation published on the
+  Géoportail de l'Urbanisme; it is neither a planning certificate nor a permit, and an unreadable
+  rule is written "not computable", never a fallback value.
+- Sources describe a territory or a plot as published: a building missing from a register is not a
+  bare plot, a refused permit does not appear in Sitadel.
+- Every figure in the skill's examples is fictional and labelled as such.
+
 ## Rules it enforces
 - Figures come from public data, with source and date — never from memory. Missing data is written
   "not found", never estimated in disguise.
@@ -140,11 +161,6 @@ trademarks, patents and designs are registered in its own name (tested case: hol
 - **Claude Code**: `/plugin marketplace add Alexandre-LPZ/arpent`, then `/plugin install arpent@arpent`,
   then `/reload-plugins`; commands are `/arpent:ville`, `/arpent:marche`, etc.
 - Already installed: `/plugin marketplace update arpent`, then `/reload-plugins`.
-
-## Limits
-- France only (data.gouv.fr data). Monaco and abroad: local sources.
-- DVF: updated twice a year; Alsace-Moselle and Mayotte not covered.
-- Legal rules change: every reference is to be checked in its current version.
 
 ## Sources and listing
 Arpent is listed as a **reuse on data.gouv.fr**, attached to the DVF, BODACC, Sirene, cadastre, DPE,

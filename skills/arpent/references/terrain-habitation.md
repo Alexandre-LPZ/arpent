@@ -55,6 +55,26 @@ qu'une **hypothèse** en attendant le devis, et il est écrit comme tel.
 | D | division en plusieurs logements ou lots | idem, plus : règles de division du PLU, servitude de mixité sociale, copropriété à créer, diagnostics par lot ; **le lot hypothétique ne se valorise pas** tant qu'il n'existe pas |
 Règle : on ne valorise jamais une surface ou un lot comme si sa création était acquise.
 
+#### Le potentiel résiduel (réponses C et D) — ajouté le 22/12/2026
+Avant de chiffrer un agrandissement, une surélévation ou une division, on mesure ce que la parcelle
+permet encore, en trois lignes, chacune avec sa source :
+1. **Surface de plancher autorisée** (maximum théorique) : emprise au sol maximale × surface de la
+   parcelle × nombre de niveaux permis par la hauteur maximale, après retraits et reculs. Les trois
+   valeurs se lisent dans le règlement de la zone (GPU, `fiche-bien.md`), avec la page citée. Si l'une
+   des trois n'est pas une valeur simple (règle graphique, gabarit, secteur particulier), la ligne
+   s'écrit « non calculable », jamais une valeur de repli.
+2. **Surface de plancher existante** (estimée) : emprise des bâtiments de la parcelle (RNB, à défaut
+   emprises PCI) × niveaux estimés (LiDAR HD : hauteur au p90, 3 m par niveau), ou surface déclarée
+   dans un permis Sitadel rattaché à la parcelle quand il y en a un. Étiquette « estimée (RNB + LiDAR) »
+   ou « déclarée (Sitadel, année) ».
+3. **Potentiel résiduel** = 1 − 2. S'il est négatif ou nul : pas d'option C ni D, on arrête là. S'il est
+   positif : c'est le plafond de ce que l'on peut vendre en plus, à confirmer en mairie ; les
+   servitudes et prescriptions (`fiche-bien.md`) peuvent l'annuler, et une procédure en cours sur le
+   PLU (API ALN, `sources.md`) peut changer les règles avant la demande.
+Le potentiel résiduel se lit en m² et en lots possibles (division : surface minimale par lot si le
+règlement en fixe une). Il ne devient une recette qu'une fois passé par `marchand.md`, « Les sorties
+d'une même acquisition ».
+
 ### Q4. Existe-t-il un obstacle juridique, urbanistique ou de copropriété ?
 | | Réponse | Ce que ça change |
 |---|---|---|

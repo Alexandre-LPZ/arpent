@@ -1,5 +1,26 @@
 # Journal des versions — Arpent
 
+## 0.12.0 — 22 décembre 2026 — potentiel résiduel et sorties d'une acquisition
+- **Sources** (`sources.md`), six ajouts testés le 22/12 sur 78158, procédures écrites : Référentiel
+  National des Bâtiments (bâtiments d'une parcelle, contour, liens BDNB), LiDAR HD MNH (hauteur du
+  bâti, niveaux estimés), emprises de construction du PCI, Sitadel national (permis par commune avec
+  section et numéro cadastral), API ALN (procédures en cours sur le PLU), BOAMP (marchés « plan local
+  d'urbanisme »). Une source testée en échec et notée comme telle (décisions de la justice
+  administrative).
+- **Sourcing** (`sourcing.md`) : niveau de fiabilité sur chaque fiche radar (élevé, moyen, faible) ;
+  les agrégats communaux ne départagent jamais deux parcelles ; méthode conservatrice.
+- **Fiche habitation** (`terrain-habitation.md`, Q3) : le potentiel résiduel en trois lignes sourcées,
+  autorisé moins existant, « non calculable » plutôt qu'une valeur de repli.
+- **Bilan** (`marchand.md`) : les quatre sorties d'une même acquisition (revendre, diviser et vendre
+  nu, diviser et construire prête à finir puis vendre achevé, agrandir) chiffrées côte à côte, régime
+  de TVA posé en premier, marge nette par mois d'immobilisation comme chiffre qui tranche.
+- **Construction** (`construction.md`) : TVA sur le prix total pour un immeuble achevé depuis moins
+  de cinq ans, TVA récupérable sur la construction, différenciation chiffrée comme surcoût et
+  argument de prix.
+- **README** : la section « ce qu'il fait et ne fait pas » remonte sous les commandes.
+- Inspiré du périmètre publié par un outil pour promoteurs (Fonciable, lu le 22/12/2026) ; sources
+  publiques réutilisées sous licence ouverte, méthode réécrite pour le marchand de biens.
+
 ## 0.11.1 — 17 décembre 2026 — comparables : ventes mixtes et doublons
 - **Estimation** (`estimation.md`) : la règle « exactement un logement » laissait passer un acte
   logement + commerce, dont le prix global aurait été divisé par la seule surface du logement.

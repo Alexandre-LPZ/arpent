@@ -20,6 +20,34 @@
 Présenter le bilan en tableau ligne à ligne, chaque montant avec son origine (devis, estimation,
 donnée publique, hypothèse). Une hypothèse s'écrit « hypothèse », jamais comme un fait.
 
+## Les sorties d'une même acquisition (ajouté le 22/12/2026)
+Quand le bien a un potentiel résiduel (`terrain-habitation.md`, Q3), un même achat a plusieurs
+sorties. On ne choisit pas la plus ambitieuse ni la plus simple : on les chiffre toutes avec le même
+bilan à rebours, côte à côte, et le tableau tranche.
+
+| Sortie | Ce qu'on vend | Régime de TVA à poser en premier |
+|---|---|---|
+| 1. Revendre tel quel après travaux | le bien d'origine | TVA sur marge (règles maison ci-dessous) |
+| 2. Diviser, vendre les lots nus | des terrains à bâtir | TVA sur marge si le terrain revendu est celui acheté ; la division change le bien : expert-comptable |
+| 3. Diviser, construire prête à finir, vendre achevé | des maisons neuves (`construction.md`) | **TVA sur le prix total** : un immeuble achevé depuis moins de cinq ans se vend avec TVA à 20 % sur le prix, pas sur la marge ; frais d'acquisition réduits pour l'acheteur ; à poser avant toute autre ligne, c'est souvent ce qui inverse l'arbitrage |
+| 4. Garder, agrandir ou surélever, vendre l'ensemble | le bien d'origine transformé | TVA sur marge si l'immeuble n'est pas « neuf » au sens fiscal (surélévation importante : expert-comptable) |
+
+Pour chaque sortie, le même tableau : prix de revente (comparables DVF du bon segment : neuf pour la
+sortie 3, terrains pour la 2), TVA, travaux ou construction avec aléas, frais, durée d'immobilisation,
+capital engagé, marge nette, et **marge nette par mois d'immobilisation**. Puis une ligne « risque
+principal » (autorisation refusée, assurabilité, marché du neuf, préemption).
+
+Règles :
+- le chiffre qui tranche est la **marge par mois de portage**, pas la marge brute ; construire ajoute
+  douze à dix-huit mois (permis, purge des recours, chantier, DAACT) et la sortie 3 doit les payer ;
+- une sortie dont une ligne est « non calculable » ou « non vérifiable » n'est pas comparée : elle est
+  notée « à instruire », pas chiffrée au doigt mouillé ;
+- la sortie 3 porte, en plus, ce que le marchand y gagne hors bilan : la référence (une maison « pas
+  comme les autres », solaire, batteries, pilotage intégré) et la crédibilité pour l'opération suivante.
+  Ça s'écrit en une ligne sous le tableau, ça ne s'ajoute pas à la marge ;
+- le verdict GO / À SÉCURISER / NO GO s'applique à la sortie retenue ; si deux sorties se tiennent à
+  moins de 10 % de marge par mois, on retient la plus courte.
+
 ## La fiche de terrain (ce que seul le professionnel sait)
 Règles communes aux six classes, étiquettes et quatre verdicts (GO / À SÉCURISER / NO GO en l'état /
 NO GO définitif) : **`terrain-regles.md`**, à lire avec toute fiche.
