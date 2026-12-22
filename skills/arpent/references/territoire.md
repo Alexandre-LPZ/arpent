@@ -13,6 +13,8 @@ opération quand les gens qui ont les moyens d'acheter du beau ont des raisons d
 | Marché | Volume de ventes DVF sur 12 mois et tendance du prix médian | DVF |
 | Projets | Nouvelles gares, lignes, zones d'activité, grands équipements | Collectivités, maîtres d'ouvrage |
 | Risques | Exposition de la commune (inondation, argiles…) | Géorisques |
+| Tension et fiscalité du logement (ajouté le 22/12/2026) | Zonage A bis / A / B1 / B2 / C : en A bis et A, dispositifs fiscaux pour l'acheteur investisseur, loyers plafonnés, revente rapide des petits logements rénovés ; en C, acheteur final occupant seulement | Zonage ABC, `sources.md` |
+| Équipements du quotidien (ajouté le 22/12/2026) | Écoles, commerces, santé, sport, par type et par nombre : ce qui fait tenir un prix de revente familial | Insee BPE (API Melodi), `sources.md` |
 
 Verdict en trois niveaux : **cible** / **à creuser** / **hors cible**, toujours justifié critère par
 critère. Une ville sans dynamisme économique reste hors cible, même pas chère.

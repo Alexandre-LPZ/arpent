@@ -175,10 +175,24 @@ Date du levé : métadonnée de la dalle (non lue ici) ; un bâti plus récent q
 | Revenus à la maille fine (carreaux) | Données carroyées (Insee) | `5d8e16106f44410332a79994` |
 | Gares de voyageurs (accessibilité ferroviaire) | Gares de voyageurs (SNCF) | `65d81858179dc96581d981db` |
 | Gares d'Île-de-France | Liste des gares de voyageurs (Région IdF) | `5369991ba3a729239d20515e` |
+| **Zonage A bis / A / B1 / B2 / C** (tension du logement, dispositifs fiscaux, plafonds de loyer) | Ministère chargé du logement, arrêté en vigueur | jeu `656715871172d08f8f680063`, ressource `13f7282b-8a25-43ab-9713-8bb4e476df55` ; API tabulaire `…/data/?CODGEO__exact=<insee>` (testé le 22/12/2026 : 78158 = A bis) |
+| **Consommation d'espaces NAF 2011-2025** par commune (ZAN) | Cerema, portail de l'artificialisation | jeu `6a01b9280dd2d45907e5fc61`, ressource `b258feec-f8ff-4e0a-93b3-baf1fe46ef66` ; API tabulaire `…/data/?idcom__exact=<insee>` ; colonnes `naf11art25` (total m² 2011-2025), `naf21art25` (2021-2025), `art11hab12`… par usage, `abc`, `libdens_aav` (testé le 22/12/2026 : 78158, 62 435 m² en 14 ans) |
+| **Répartition des étiquettes DPE** d'une commune (part de passoires) | ADEME, API data.ademe.fr | `GET https://data.ademe.fr/data-fair/api/v1/datasets/dpe03existant/values_agg?field=etiquette_dpe&qs=code_insee_ban:<insee>&result_size=0` (testé le 22/12/2026 : 78158, 8 031 DPE, F 492, G 182) |
+| **Équipements** d'une commune (écoles, commerces, santé, sport) | Insee, Base permanente des équipements, API Melodi sans clé | `GET https://api.insee.fr/melodi/data/DS_BPE?GEO=COM-<insee>` (testé le 22/12/2026 ; dimensions `FACILITY_DOM`, `FACILITY_TYPE`, mesure `OBS_VALUE_NIVEAU`) |
+| **Contours IRIS** (quartiers statistiques, pour délimiter un scan) | IGN, Contours IRIS | jeu `55424b64c751df766fa7b26f` |
+| **Sites fonciers à usage d'activités** (industriel, logistique, commercial, tertiaire) | FUSAC, Cerema | jeu `671b626dcb2879f4280a2b38` ; fichiers gpkg / xlsx déposés chez le Cerema (lien Box), pas d'API : **à télécharger, lecture non testée le 22/12/2026** |
 
 | **Permis de construire et DP, base nationale** (par commune, avec section et numéro cadastral, logements créés, surfaces) | Sitadel, SDES, API DiDo, sans clé | jeu `689c42fa521ccf80ce954f83` (testé le 22/12/2026, voir ci-dessous) |
 | **Procédures sur le PLU / PLUi / carte communale** (état du document, révisions prescrites, arrêtées, approuvées) | API ALN (DGALN, Docurba / SUDOCUH), sans clé | `https://api-aln.datahub.din.developpement-durable.gouv.fr/urbanisme/v1/plan/<insee>` (testé le 22/12/2026) |
 | **Marchés publics « plan local d'urbanisme »** (la commune cherche un bureau d'études : révision à venir) | BOAMP (DILA), OpenDataSoft, sans clé | `https://boamp-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/boamp/records` (testé le 22/12/2026) |
+
+### Zone et règlement à l'adresse — API Carto GPU (testé le 22/12/2026, 78158)
+`GET https://apicarto.ign.fr/api/gpu/zone-urba?geom=<GeoJSON Point>` → `libelle` (zone, ici `UG`),
+`typezone`, `idurba` (document, `78158_PLU_20241219`), `nomfic` (règlement :
+`78158_reglement_20241219.pdf`). `GET …/gpu/document?geom=` → `gpu_doc_id`, `du_type`, `gpu_status`.
+Le téléchargement direct du règlement sur le GPU a renvoyé 403 depuis deux accès : le PDF se prend à la
+main sur le site du Géoportail de l'Urbanisme (fiche de la commune) ou sur le site de la commune. Le
+nom de fichier donné par l'API permet de vérifier qu'on lit le bon millésime.
 
 ### Permis de construire — Sitadel (testé le 22/12/2026, 78158)
 Quatre listes nationales (logements, locaux non résidentiels, démolir, aménager) sur l'API DiDo du
@@ -198,6 +212,10 @@ autorisations, jamais les refus. À la parcelle, c'est un fait ; à la commune, 
 `data.procedures[]` (type, statut, dates de prescription, d'arrêt, d'approbation, caractère
 exécutoire ; source SUDOCUH). Documentation : `/openapi.json`, aucune clé. Une révision prescrite
 change un bilan : le règlement lu sur le GPU peut ne plus être celui qui s'appliquera à la demande.
+**Limite constatée le 22/12/2026 : l'ALN n'est pas à jour.** À 78158 elle donne un PLU approuvé en 2005
+et « aucune procédure en cours », alors que le GPU porte un PLU approuvé le 19/12/2024
+(`idurba` `78158_PLU_20241219`, API Carto `zone-urba`). Règle : **la date du document GPU fait foi** ;
+l'ALN sert à repérer une procédure en cours et se lit toujours à côté du document GPU.
 
 ### Avis BOAMP « plan local d'urbanisme » (testé le 22/12/2026, département 78)
 `GET https://boamp-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/boamp/records?where="plan local d'urbanisme" AND code_departement="<dép>"&order_by=dateparution desc&limit=20`
@@ -214,6 +232,7 @@ la recherche de décisions de justice du connecteur Pappers, non testée.
 | Donnée | Source | Accès |
 |---|---|---|
 | Procédures collectives, dissolutions, radiations | API BODACC (DILA), voir ci-dessous | filtrer par département et par nature d'annonce |
+| **Croisement BODACC × parcelles des personnes morales** (quelle parcelle détient la société en difficulté ?) | BODACC (`registre` = SIREN) et fichier des parcelles des personnes morales (DGFiP, `6900772ca5c4fa6c5687b3bd`, colonne SIREN) | joindre sur le SIREN à 9 chiffres, sans espace ; procédure dans `sourcing.md` (scan de gisement) |
 | Biens immobiliers issus de successions vacantes, vendus par le curateur (appel d'offres, enchères, gré à gré) | Cessions immobilières de l'État | `https://cessions.immobilier-etat.gouv.fr/` (vérifié le 26/11/2026 via impots.gouv.fr) |
 | Copropriétés immatriculées : lots, syndic, procédures, impayés | Registre national d'immatriculation des copropriétés (ANAH) | `62da71c068871f4c54258c7c` |
 | Mêmes données agrégées (Coproff) | ANAH | `68c8103f65789f729ee0c3c1` |

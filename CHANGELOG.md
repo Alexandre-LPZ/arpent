@@ -1,5 +1,22 @@
 # Journal des versions — Arpent
 
+## 0.13.0 — 22 décembre 2026 — scan de gisement, marché et territoire
+- **Sources** (`sources.md`), testées le 22/12 sur 78158 : zonage A bis / A / B1 / B2 / C (API
+  tabulaire), consommation d'espaces NAF 2011-2025 (Cerema, API tabulaire), répartition des
+  étiquettes DPE par commune (API ADEME), équipements Insee BPE (API Melodi, sans clé), contours
+  IRIS ; FUSAC localisé (fichiers Cerema, lecture non testée) ; zone et règlement à l'adresse par
+  l'API Carto GPU ; croisement BODACC × parcelles des personnes morales sur le SIREN. **Correction** :
+  l'API ALN n'est pas à jour, la date du document GPU fait foi.
+- **Sourcing** (`sourcing.md`) : le scan de gisement, version marchand de biens : entrée (commune,
+  IRIS, adresse et rayon), sept signaux par parcelle avec source et étiquette, tri A/B/C lisible sans
+  score caché, agrégats communaux en contexte seulement, veille PLU hebdomadaire, interdits
+  inchangés (jamais une personne physique).
+- **Marché** (`marche.md`) : rareté du foncier (ZAN) et état du parc (DPE, vacance) comme signaux
+  structurels. **Territoire** (`territoire.md`) : tension et fiscalité (zonage ABC), équipements.
+- **Fiche-bien** (`fiche-bien.md`) : le règlement de zone lu à l'adresse, cité page par page, rangé
+  dans le dossier de l'opération.
+- **Actif** (`actif.md`) : piste notée, non développée : radar des sociétés rentables en déclin.
+
 ## 0.12.0 — 22 décembre 2026 — potentiel résiduel et sorties d'une acquisition
 - **Sources** (`sources.md`), six ajouts testés le 22/12 sur 78158, procédures écrites : Référentiel
   National des Bâtiments (bâtiments d'une parcelle, contour, liens BDNB), LiDAR HD MNH (hauteur du

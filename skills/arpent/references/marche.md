@@ -22,6 +22,8 @@ Usage pour le marchand : si la lecture dit « acheteurs », on durcit l'hypothè
 | 5 | **Accessibilité** | le ménage médian de la commune peut-il acheter le logement médian ? | jeu Terralyse `6aa01497eb15f2bce626c53e` (3 822 communes, millésime 2026) | secondaire |
 | 6 | **Stock et délais de vente** | l'offre s'accumule-t-elle ? | portails (annonces) : source **secondaire et biaisée**, à dire ; jamais comme comparable | secondaire |
 | 7 | Macro, deux indicateurs au plus | coût des travaux (énergie), emploi de la zone (`territoire.md`) | Insee, Banque de France | contexte |
+| 8 | **Rareté du foncier** (ajouté le 22/12/2026) | consommation d'espaces NAF de la commune 2011-2025 et trajectoire ZAN : une commune qui a consommé son quota ne libère plus de terrain nu, la division et la surélévation y valent plus | Cerema, `sources.md` | structurel |
+| 9 | **État du parc** (ajouté le 22/12/2026) | part de DPE F et G (gisement de rénovation, pression vendeuse à partir des interdictions de louer) et vacance LOVAC | ADEME, LOVAC, `sources.md` | structurel |
 
 Ce qui n'est **pas** sur data.gouv (vérifié) : les séries de taux (OAT, crédits) et les indices
 Notaires-Insee. On les lit sur les sites de la Banque de France et de l'Insee avec l'outil web ; sans

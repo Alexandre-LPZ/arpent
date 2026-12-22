@@ -71,6 +71,7 @@ cher quand on les oublie).
 | Lire le vendeur (A/B/C), les annonces, le mandat exclusif | `references/vendeur.md` | — |
 | Position du vendeur côté acheteur (question V : urgence, solvabilité, leviers), par les registres publics | `references/contrepartie.md` | `/contrepartie` |
 | Radar des biens qui vont se vendre avant l'annonce (signaux publics, fiches A/B/C, action proposée) | `references/sourcing.md` | `/sourcing` |
+| Scan de gisement : où prospecter dans une commune, un quartier IRIS ou autour d'une adresse (sept signaux par parcelle, tri A/B/C, veille PLU) | `references/sourcing.md` | `/sourcing` |
 | Tout savoir d'un bien ou d'une parcelle | `references/fiche-bien.md` | `/fiche-bien` |
 | Une commune vaut-elle une opération ? | `references/territoire.md` | `/ville` |
 | Où en est le marché, dans quel sens il va (sans prévision chiffrée) | `references/marche.md` | `/marche` |

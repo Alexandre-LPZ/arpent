@@ -30,6 +30,12 @@ quels travaux, quel délai). Ce que les données publiques ne donnent pas est é
 - **PLU** : zone, règles principales (hauteur, emprise, recul), prescriptions ; révision en cours
   (API Carto GPU). Conclure sur la **divisibilité** et le **potentiel d'extension** comme hypothèse,
   à confirmer par un certificat d'urbanisme.
+  Méthode (22/12/2026) : l'API Carto GPU donne pour le point la zone, le document et le nom du
+  règlement (`sources.md`) ; le règlement se lit sur le PDF du GPU, articles de la zone seulement
+  (implantation, emprise, hauteur, stationnement, espaces libres), chaque valeur avec sa page. L'extrait
+  lu est **rangé dans le dossier de l'opération** (`<commune>_<zone>_<millésime du document>.md`) : un
+  règlement lu une fois ne se relit pas, et un millésime nouveau sur le GPU invalide l'extrait. La
+  procédure en cours se vérifie sur l'API ALN, mais la date du document GPU fait foi.
 - **Servitudes d'utilité publique** (API Carto GPU, couche `assiette-sup-s`) : en particulier
   **AC1 abords de monument historique** et **AC4 site patrimonial remarquable** = avis de
   l'Architecte des Bâtiments de France sur tout permis et toute déclaration de travaux : délais

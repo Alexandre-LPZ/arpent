@@ -102,3 +102,11 @@ Fiche de terrain : **`terrain-bateaux.md`** (marché, état au-delà de l'appare
 - Une fiscalité affirmée sans la mention « à valider » : les régimes de la marge, du droit de suite
   et des taxes forfaitaires ont des conditions et des seuils qui changent.
 - Une recherche sur la vie privée d'un vendeur, ou sur une personne qui n'est pas partie à la vente.
+
+## Piste à creuser (notée le 22/12/2026, non développée)
+Radar des sociétés à reprendre, dans l'esprit d'un investisseur américain cité par Alexandre : sociétés
+encore rentables dont le chiffre d'affaires et le résultat déclinent depuis deux ou trois exercices, sur
+un marché qui, lui, tient. Comprendre pourquoi elles déclinent avant de regarder le prix. Sources
+publiques déjà dans `sources.md` : comptes annuels (API RNE, INPI), Recherche d'entreprises, BODACC.
+À écrire comme une commande à part quand Alexandre le décide.
+

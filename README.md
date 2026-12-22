@@ -24,7 +24,7 @@ la main.
 | `/marche` | Lecture du marché d'un territoire : acheteurs, équilibré ou vendeurs, tendance, sources datées, ce qui invaliderait la lecture — jamais de prévision chiffrée |
 | `/succession` | Cadrage d'un dossier de succession avec biens ou parts de SCI : issues possibles, transparence |
 | `/contrepartie` | Position du vendeur côté acheteur (urgence, solvabilité, leviers) par les registres publics des sociétés et la publicité foncière : question V (A à D), stratégie d'offre, limites légales. Le prix maximal ne bouge jamais |
-| `/sourcing` | Radar hebdomadaire des biens qui vont probablement se vendre avant l'annonce, dans une zone : procédures collectives, successions vacantes, adjudications, permis dormants, copropriétés fragiles, annonces qui durent, vacance. Fiches A/B/C avec action proposée, puis `/fiche-bien` → `/contrepartie` → `/bilan`. Part du bien ou de la société, jamais d'une personne |
+| `/sourcing` | Radar hebdomadaire des biens qui vont probablement se vendre avant l'annonce, et **scan de gisement** (où prospecter dans une commune, un quartier ou autour d'une adresse, sept signaux par parcelle), dans une zone : procédures collectives, successions vacantes, adjudications, permis dormants, copropriétés fragiles, annonces qui durent, vacance. Fiches A/B/C avec action proposée, puis `/fiche-bien` → `/contrepartie` → `/bilan`. Part du bien ou de la société, jamais d'une personne |
 
 Le skill couvre aussi la construction neuve « prête à finir », l'arbitrage entre les sorties d'une
 même acquisition (revendre, diviser, construire et vendre achevé, agrandir) à partir du potentiel
